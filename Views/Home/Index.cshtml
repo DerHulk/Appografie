@@ -1,0 +1,102 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+
+
+
+<div class="text-center">
+    <h1 class="display-4">Welcome 12</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+
+ 
+</div>
+
+<div id="cy"></div>
+
+
+
+@section scripts {
+  
+    <script type="text/javascript">
+
+        fetch("/v1/getdata").then(response=> {
+
+                if (!response.ok) 
+                    throw new Error(`HTTP error! status: ${response.status}`);
+
+            response.json().then(data=> {
+                const cy = cytoscape({
+                container: document.getElementById('cy'),
+
+                elements: data,
+                style: [
+                  {
+                    selector: 'node',
+                    style: {
+                      'background-color': '#4a90e2',
+                      'label': 'data(label)',
+                      'color': '#fff',
+                      'text-valign': 'center',
+                      'text-halign': 'center',
+                      'font-size': '12px',
+                      'width': 'mapData(degree, 1, 4, 40, 100)',
+                      'height': 'mapData(degree, 1, 4, 40, 100)',
+                      'border-width': '2px',
+                      'border-color': '#333'
+                    }
+                  },
+                   {
+                    selector: 'node[type = "database"]',
+                    style: {
+                      'background-color': '#e74c3c', // Rot
+                      'shape': 'rectangle'
+                    }
+                  },
+                   {
+                    selector: 'node[type = "service"]',
+                    style: {
+                      'background-color': '#2ecc71', // Grün
+                      'shape': 'ellipse'
+                    }
+                  },
+                  {
+                    selector: 'edge',
+                    style: {
+                      'width': 2,
+                      'line-color': '#999',
+                      'target-arrow-color': '#999',
+                      'target-arrow-shape': 'triangle'
+                    }
+                  }
+                ],
+
+                layout: {
+                  name: 'cose', // Automatisches Layout (auch: grid, circle, breadthfirst, dagre)
+                  animate: true
+                }
+
+
+              });
+
+               // Berechne den Grad (Anzahl der Kanten) für jeden Knoten
+              cy.nodes().forEach(node => {
+                const degree = node.degree(); // Anzahl der verbundenen Kanten
+                node.data('degree', degree); // Speichere als Datenattribut
+              });
+
+            cy.style().update();
+
+
+           });           
+        });
+
+        
+
+    </script>
+
+
+}
+
+
+
