@@ -416,3 +416,5 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+/appsettings.Development.json
+/AppografieContext-f5745c5c-f4a9-4ea1-b6ba-292829adf9f2.db
