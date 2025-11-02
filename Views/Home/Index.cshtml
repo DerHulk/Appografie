@@ -9,7 +9,7 @@
     <h1 class="display-4">Welcome 12</h1>
     <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
 
- 
+
 </div>
 
 <div id="cy"></div>
@@ -17,12 +17,12 @@
 
 
 @section scripts {
-  
+
     <script type="text/javascript">
 
         fetch("/v1/getdata").then(response=> {
 
-                if (!response.ok) 
+                if (!response.ok)
                     throw new Error(`HTTP error! status: ${response.status}`);
 
             response.json().then(data=> {
@@ -72,7 +72,7 @@
                 ],
 
                 layout: {
-                  name: 'cose', // Automatisches Layout (auch: grid, circle, breadthfirst, dagre)
+                  name: 'circle', // Automatisches Layout (auch: grid, circle, breadthfirst, dagre, cose )
                   animate: true
                 }
 
@@ -87,11 +87,15 @@
 
             cy.style().update();
 
+            cy.on('tap', 'node', function(evt){
+                var node = evt.target;
+                console.log( 'tapped ' + node.id() );
+            });
 
-           });           
+           });
         });
 
-        
+
 
     </script>
 
